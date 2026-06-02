@@ -1,0 +1,55 @@
+﻿@model List<Автосалон.Models.RequestViewModel>
+@{
+    ViewData["Title"] = "Мои заявки";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary">Мои заявки</h2>
+    <hr class="mb-4">
+    
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>№</th>
+                    <th>Автомобиль</th>
+                    <th>Тип заявки</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var req in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@req.Id</td>
+                        <td>@req.CarInfo</td>
+                        <td>@req.RequestType</td>
+                        <td>@req.RequestDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            @if (req.Status == "Новая")
+                            {
+                                <span class="badge bg-danger">@req.Status</span>
+                            }
+                            else if (req.Status == "В обработке")
+                            {
+
+                                <span class="badge bg-warning text-dark">@req.Status</span>
+                            }
+                            else if (req.Status == "Завершена")
+                            {
+
+                                <span class="badge bg-success">@req.Status</span>
+                            }
+                            else
+                            {
+
+                                <span class="badge bg-secondary">@req.Status</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+﻿@model Автосалон.Models.Car
+@{
+    ViewData["Title"] = "Редактирование автомобиля";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold" style="color: var(--primary);">Редактирование: @Model.Mark @Model.Model</h2>
+    <hr class="mb-4">
+    
+    <div class="card border-0 shadow-sm p-4">
+        <form asp-controller="Admin" asp-action="EditCar" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="alert alert-danger fw-bold"></div>
+            <input type="hidden" name="oldVin" value="@Model.VIN" />
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">VIN номер</label>
+                    <input asp-for="VIN" class="form-control" />
+                    <span asp-validation-for="VIN" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Марка</label>
+                    <input asp-for="Mark" class="form-control" />
+                    <span asp-validation-for="Mark" class="text-danger small"></span>
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Модель</label>
+                    <input asp-for="Model" class="form-control" />
+                    <span asp-validation-for="Model" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Год выпуска</label>
+                    <input asp-for="Year" class="form-control" />
+                    <span asp-validation-for="Year" class="text-danger small"></span>
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Тип кузова</label>
+                    <select asp-for="BodyType" class="form-select">
+                        <option value="Седан">Седан</option>
+                        <option value="Внедорожник">Внедорожник</option>
+                        <option value="Хэтчбек">Хэтчбек</option>
+                        <option value="Универсал">Универсал</option>
+                        <option value="Купе">Купе</option>
+                    </select>
+                    <span asp-validation-for="BodyType" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Цена (BYN)</label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Статус</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="В наличии">В наличии</option>
+                        <option value="В пути">В пути</option>
+                        <option value="Продан">Продан</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="form-label fw-bold text-primary">Главное фото (для каталога)</label>
+                    
+                    <div class="mb-2 p-2 border rounded bg-light text-center" style="min-height: 250px;">
+                        @if (!string.IsNullOrEmpty(Model.MainPhotoBase64))
+                        {
+                            <img src="data:image/jpeg;base64,@Model.MainPhotoBase64" class="img-thumbnail shadow-sm" style="max-height: 230px; object-fit: cover;" alt="Main" />
+                        }
+                        else
+                        {
+                            <div class="text-muted small mt-5">Фото не загружено</div>
+                        }
+                    </div>
+                    
+                    <input type="file" name="mainPhoto" class="form-control" accept="image/*" />
+                    <small class="text-muted">Оставьте пустым, чтобы сохранить текущее</small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Дополнительные фото (для слайдера)</label>
+                    
+                    <div class="mb-2 p-2 border rounded bg-light" style="min-height: 200px;">
+                        <div class="d-flex gap-2 flex-wrap justify-content-center">
+                            @if (Model.AllPhotosBase64 != null && Model.AllPhotosBase64.Count > 0)
+                            {
+                                foreach (var photo in Model.AllPhotosBase64)
+                                {
+                                    <img src="data:image/jpeg;base64,@photo" class="img-thumbnail shadow-sm" style="max-height: 130px; object-fit: cover;" alt="Other" />
+                                }
+                            }
+                            else
+                            {
+                                <div class="text-muted small mt-5 w-100 text-center">Дополнительные фото отсутствуют</div>
+                            }
+                        </div>
+                    </div>
+                    
+                    <input type="file" name="otherPhotos" class="form-control" accept="image/*" multiple />
+                    <small class="text-muted">Заменят все текущие фото в слайдере</small>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary fw-bold px-4">Сохранить изменения</button>
+            <a href="/Admin/Cars" class="btn btn-secondary ms-2">Отмена</a>
+        </form>
+    </div>
+</div>

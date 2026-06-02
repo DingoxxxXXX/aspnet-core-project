@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Вход";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px; border-radius: 15px; border: none;">
+        <h2 class="text-center mb-4" style="font-weight: bold; color: var(--primary);">Вход в систему</h2>
+        
+        <form asp-controller="Auth" asp-action="Login" method="post">
+            <div class="mb-3">
+                <label class="form-label text-muted">Логин</label>
+                <input type="text" name="username" class="form-control form-control-lg" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-muted">Пароль</label>
+                <input type="password" name="password" class="form-control form-control-lg" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg mb-3" style="background: var(--primary); border: none;">ВОЙТИ</button>
+            <div class="text-center">
+                <span class="text-muted">Нет аккаунта?</span> <a href="/Auth/Register" style="color: var(--accent); text-decoration: none; font-weight: bold;">Зарегистрироваться</a>
+            </div>
+        </form>
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+        }
+    </div>
+</div>

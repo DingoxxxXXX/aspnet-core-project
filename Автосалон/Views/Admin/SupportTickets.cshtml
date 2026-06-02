@@ -1,0 +1,75 @@
+﻿@model List<Автосалон.Models.AdminSupportTicketViewModel>
+@{
+    ViewData["Title"] = "Обращения в поддержку";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary mb-4">Обращения в поддержку</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Клиент</th>
+                    <th>Тема</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Нет обращений в поддержку.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var ticket in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@ticket.Id</td>
+                            <td class="fw-bold">@ticket.ClientName</td>
+                            <td>@ticket.Topic</td>
+                            <td>@ticket.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (ticket.Status == "Ожидает ответа")
+                                {
+                                    <span class="badge bg-warning text-dark">@ticket.Status</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-success">@ticket.Status</span>
+                                }
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#answer-@ticket.Id">
+                                    Открыть
+                                </button>
+                            </td>
+                        </tr>
+                        <tr id="answer-@ticket.Id" class="collapse bg-light">
+                            <td colspan="6" class="p-4">
+                                <div class="mb-3">
+                                    <strong class="d-block mb-1">Текст вопроса:</strong>
+                                    <div class="p-3 bg-white border rounded">@ticket.Question</div>
+                                </div>
+                                <form asp-controller="Admin" asp-action="AnswerTicket" method="post">
+                                    <input type="hidden" name="id" value="@ticket.Id" />
+                                    <div class="mb-3">
+                                        <strong class="d-block mb-1">Ваш ответ:</strong>
+                                        <textarea name="answer" class="form-control" rows="3" required>@ticket.Answer</textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-sm fw-bold">Отправить ответ</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

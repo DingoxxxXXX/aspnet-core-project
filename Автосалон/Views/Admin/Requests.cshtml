@@ -1,0 +1,98 @@
+﻿@model List<Автосалон.Models.RequestViewModel>
+@{
+    ViewData["Title"] = "Заявки клиентов";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-primary mb-4">Управление заявками</h2>
+    
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.CurrentFilter == "Новая" ? "active fw-bold" : "")" href="/Admin/Requests?filter=Новая">Новые</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.CurrentFilter == "В обработке" ? "active fw-bold" : "")" href="/Admin/Requests?filter=В обработке">В обработке</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.CurrentFilter == "Завершена" ? "active fw-bold" : "")" href="/Admin/Requests?filter=Завершена">Завершенные</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.CurrentFilter == "Отменена" ? "active fw-bold" : "")" href="/Admin/Requests?filter=Отменена">Отмененные</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.CurrentFilter == "Все" ? "active fw-bold" : "")" href="/Admin/Requests?filter=Все">Все заявки</a>
+        </li>
+    </ul>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Клиент</th>
+                    <th>Телефон</th>
+                    <th>Автомобиль</th>
+                    <th>Тип</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">В данной категории нет заявок.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var req in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@req.Id</td>
+                            <td>@req.ClientName</td>
+                            <td>@req.Phone</td>
+                            <td>@req.CarInfo</td>
+                            <td>@req.RequestType</td>
+                            <td>@req.RequestDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (req.Status == "Новая")
+                                {
+                                    <span class="badge bg-danger">@req.Status</span>
+                                }
+                                else if (req.Status == "В обработке")
+                                {
+
+                                    <span class="badge bg-warning text-dark">@req.Status</span>
+                                }
+                                else if (req.Status == "Завершена")
+                                {
+
+                                    <span class="badge bg-success">@req.Status</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-secondary">@req.Status</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="UpdateRequestStatus" method="post" class="d-flex">
+                                    <input type="hidden" name="id" value="@req.Id" />
+                                    <select name="status" class="form-select form-select-sm me-2" style="width: 130px;">
+                                        <option value="Новая" selected="@(req.Status == "Новая")">Новая</option>
+                                        <option value="В обработке" selected="@(req.Status == "В обработке")">В обработке</option>
+                                        <option value="Завершена" selected="@(req.Status == "Завершена")">Завершена</option>
+                                        <option value="Отменена" selected="@(req.Status == "Отменена")">Отменена</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">ОК</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

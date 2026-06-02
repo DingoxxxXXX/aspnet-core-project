@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="d-flex justify-content-center align-items-center mt-5 mb-5">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 500px; border-radius: 15px; border: none;">
+        <h2 class="text-center mb-4" style="font-weight: bold; color: var(--primary);">Регистрация</h2>
+        
+        <form method="post" action="/Auth/Register">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Фамилия *</label>
+                    <input type="text" name="surname" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-muted">Имя *</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label text-muted">Отчество</label>
+                <input type="text" name="patronymic" class="form-control">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label text-muted">Телефон *</label>
+                <input type="text" name="phone" class="form-control" placeholder="+375 (XX) XXX-XX-XX" required>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="mb-3">
+                <label class="form-label text-muted">Логин для входа *</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-muted">Пароль *</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100 btn-lg" style="background: var(--accent); border: none;">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center">@ViewBag.Error</div>
+            }
+        </form>
+    </div>
+</div>

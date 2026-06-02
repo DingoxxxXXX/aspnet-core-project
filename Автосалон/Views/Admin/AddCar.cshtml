@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Добавление автомобиля";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold" style="color: var(--primary);">Добавление нового автомобиля</h2>
+    <hr class="mb-4">
+    
+    <div class="card border-0 shadow-sm p-4">
+        <form asp-controller="Admin" asp-action="AddCar" method="post" enctype="multipart/form-data">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">VIN номер</label>
+                    <input type="text" name="vin" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Марка</label>
+                    <input type="text" name="mark" class="form-control" required />
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Модель</label>
+                    <input type="text" name="model" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Год выпуска</label>
+                    <input type="number" name="year" class="form-control" required />
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Тип кузова</label>
+                    <select name="bodyType" class="form-select" required>
+                        <option value="Седан">Седан</option>
+                        <option value="Внедорожник">Внедорожник</option>
+                        <option value="Хэтчбек">Хэтчбек</option>
+                        <option value="Универсал">Универсал</option>
+                        <option value="Купе">Купе</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Цена (BYN)</label>
+                    <input type="number" step="0.01" name="price" class="form-control" required />
+                </div>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Статус</label>
+                    <select name="status" class="form-select" required>
+                        <option value="В наличии">В наличии</option>
+                        <option value="В пути">В пути</option>
+                        <option value="Продан">Продан</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Фотографии (можно выбрать несколько)</label>
+                    <input type="file" name="photos" class="form-control" accept="image/*" multiple />
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-success fw-bold px-4">Сохранить</button>
+            <a href="/Admin/Cars" class="btn btn-secondary ms-2">Отмена</a>
+        </form>
+    </div>
+</div>

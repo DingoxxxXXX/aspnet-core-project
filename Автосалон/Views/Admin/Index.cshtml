@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Панель управления";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-danger fw-bold mb-0">Рабочее место сотрудника</h2>
+            <p class="fs-6 text-muted mt-1">Пользователь: <strong>@User.Identity.Name</strong></p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3 bg-primary text-white h-100">
+                <span class="small text-light text-uppercase fw-bold">Общая выручка</span>
+                <h2 class="fw-bold my-2">@string.Format("{0:N0}", ViewBag.TotalRevenue) BYN</h2>
+                <span class="small text-light-50">Успешно закрытые сделки</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3 bg-success text-white h-100">
+                <span class="small text-light text-uppercase fw-bold">Всего заявок</span>
+                <h2 class="fw-bold my-2">@ViewBag.TotalRequests шт.</h2>
+                <span class="small text-light-50">Обработано системой</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3 bg-warning text-dark h-100">
+                <span class="small text-dark-50 text-uppercase fw-bold">Конверсия продаж</span>
+                <h2 class="fw-bold my-2">@ViewBag.Conversion%</h2>
+                <span class="small text-dark-50">Процент одобренных заявок</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mb-5 bg-white">
+        <h4 class="fw-bold text-dark mb-4">Топ-5 продаваемых марок авто</h4>
+        <div style="position: relative; height:300px; width:100%">
+            <canvas id="salesChart"></canvas>
+        </div>
+    </div>
+
+    <h4 class="fw-bold text-dark mb-3">Управление разделами</h4>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white">
+                <h4 style="color: var(--primary);">Склад авто</h4>
+                <p class="text-muted">Добавление, удаление и редактирование машин в каталоге.</p>
+                <a href="/Admin/Cars" class="btn btn-outline-danger mt-auto">Управление каталогом</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white">
+                <h4 style="color: var(--primary);">Заявки клиентов</h4>
+                <p class="text-muted">Обработка заявок на покупку и тест-драйвы.</p>
+                <a href="/Admin/Requests" class="btn btn-outline-danger mt-auto">Перейти к заявкам</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white">
+                <h4 style="color: var(--primary);">Поддержка</h4>
+                <p class="text-muted">Ответы на сообщения пользователей.</p>
+                <a href="/Admin/SupportTickets" class="btn btn-outline-danger mt-auto">Сообщения</a>
+            </div>
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm text-center" style="background-color: #fff5f5; border: 1px solid #ffcaca !important;">
+                    <h4 class="text-danger">Пользователи</h4>
+                    <p class="text-muted">Управление логинами, выдача прав доступа.</p>
+                    <a href="/Admin/Users" class="btn btn-danger mt-auto">Управление доступом</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('salesChart').getContext('2d');
+        
+    const labelsData = @Html.Raw(ViewBag.ChartLabels);
+    const valuesData = @Html.Raw(ViewBag.ChartData);
+
+    new Chart(ctx, {
+    type: 'bar',
+    data: {
+    labels: labelsData,
+    datasets: [{
+    label: 'Продано автомобилей (шт.)',
+    data: valuesData,
+    backgroundColor: 'rgba(220, 53, 69, 0.7)',
+    borderColor: 'rgba(220, 53, 69, 1)',
+    borderWidth: 1
+    }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+    y: {
+    beginAtZero: true,
+    ticks: {
+    stepSize: 1
+    }
+    }
+    }
+    }
+    });
+    });
+</script>

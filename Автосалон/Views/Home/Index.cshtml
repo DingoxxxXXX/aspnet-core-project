@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; padding: 100px 0; text-align: center; color: white; border-radius: 0 0 20px 20px;">
+    <h1 style="font-size: 3.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px;">Автосалон Премиум</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 30px;">Лучшие автомобили в наличии и под заказ. Оставьте заявку онлайн.</p>
+    <a href="/Catalog" class="btn btn-primary btn-lg" style="padding: 15px 40px; border-radius: 30px; font-weight: bold; background: var(--accent); border: none; box-shadow: 0 4px 15px rgba(3, 169, 244, 0.4);">ПЕРЕЙТИ В КАТАЛОГ</a>
+</div>
+
+<div class="container mt-5 mb-5">
+    <h2 class="mb-4 text-center" style="font-weight: 800; color: var(--primary);">Наши сервисы</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center" style="cursor: pointer; transition: 0.3s;" data-bs-toggle="modal" data-bs-target="#warrantyModal" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='none'">
+                <h4 style="color: var(--accent); font-weight: bold;">Гарантия 5 лет</h4>
+                <p class="text-muted">Официальная поддержка от производителя на все новые авто. Узнать подробнее.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center" style="cursor: pointer; transition: 0.3s;" data-bs-toggle="modal" data-bs-target="#tradeInModal" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='none'">
+                <h4 style="color: var(--accent); font-weight: bold;">Выгодный Trade-in</h4>
+                <p class="text-muted">Рассчитайте предварительную стоимость вашего автомобиля онлайн.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 border-0 shadow-sm text-center" style="cursor: pointer; transition: 0.3s;" data-bs-toggle="modal" data-bs-target="#conditionsModal" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='none'">
+                <h4 style="color: var(--accent); font-weight: bold;">Быстрый кредит</h4>
+                <p class="text-muted">Одобрение заявки банком-партнером в течение 30 минут. Условия кредитования.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="warrantyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--primary); color: white;">
+                <h5 class="modal-title">Гарантийное обслуживание</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>На все новые автомобили, приобретенные в нашем автосалоне, предоставляется официальная гарантия производителя сроком на <strong>5 лет или 150 000 км пробега</strong> (в зависимости от того, что наступит ранее).</p>
+                <ul>
+                    <li>Бесплатное устранение заводских дефектов.</li>
+                    <li>Поддержка на дорогах 24/7.</li>
+                    <li>Использование только оригинальных запчастей.</li>
+                </ul>
+                <p class="text-muted small">Гарантия на автомобили с пробегом составляет 1 год на основные узлы и агрегаты.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="conditionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--primary); color: white;">
+                <h5 class="modal-title">Условия кредитования</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p class="text-start">Мы сотрудничаем с ведущими банками для предоставления лучших условий покупки авто.</p>
+                <ul class="text-start">
+                    <li><strong>Авансовый платеж:</strong> от 10%.</li>
+                    <li><strong>Процентная ставка:</strong> от 9.9% годовых.</li>
+                    <li><strong>Срок кредитования:</strong> до 7 лет.</li>
+                </ul>
+                <p class="text-start">Для оформления заявки в автосалоне потребуется только паспорт и водительское удостоверение.</p>
+                <div class="mt-4">
+                    <button type="button" class="btn btn-primary fw-bold" data-bs-toggle="modal" data-bs-target="#creditModal">Рассчитать кредит</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tradeInModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--primary); color: white;">
+                <h5 class="modal-title">Калькулятор Trade-in</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="tradeInForm">
+                    <div class="mb-3">
+                        <label class="form-label">Год выпуска вашего авто</label>
+                        <input type="number" id="tiYear" class="form-control" min="2000" max="2026" value="2015" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пробег (км)</label>
+                        <input type="number" id="tiMileage" class="form-control" min="0" value="100000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Состояние</label>
+                        <select id="tiCondition" class="form-select">
+                            <option value="1.2">Идеальное (Не бит, не крашен)</option>
+                            <option value="1.0" selected>Хорошее (Мелкие сколы)</option>
+                            <option value="0.8">Требует ремонта</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100" onclick="calculateTradeIn()" style="background: var(--accent); border: none;">РАССЧИТАТЬ</button>
+                </form>
+                <div id="tiResult" class="mt-4 text-center" style="display: none;">
+                    <h5 class="text-muted">Ориентировочная стоимость:</h5>
+                    <h3 id="tiPrice" style="color: var(--green); font-weight: bold;">0 BYN</h3>
+                    <p class="small text-muted mt-2">Точная оценка производится экспертом при осмотре автомобиля в салоне.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function calculateTradeIn() {
+            let year = parseInt(document.getElementById('tiYear').value);
+            let mileage = parseInt(document.getElementById('tiMileage').value);
+            let condition = parseFloat(document.getElementById('tiCondition').value);
+            
+            let basePrice = 50000;
+            let agePenalty = (2026 - year) * 2000;
+            let mileagePenalty = (mileage / 10000) * 500;
+            
+            let finalPrice = (basePrice - agePenalty - mileagePenalty) * condition;
+            
+            if (finalPrice < 2000) finalPrice = 2000; // Минимальная цена скупки
+            
+            document.getElementById('tiPrice').innerText = Math.round(finalPrice).toLocaleString('ru-RU') + ' BYN';
+            document.getElementById('tiResult').style.display = 'block';
+        }
+    </script>
+}

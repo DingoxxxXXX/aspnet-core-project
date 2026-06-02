@@ -1,0 +1,92 @@
+﻿@model List<Автосалон.Models.Car>
+@{
+    ViewData["Title"] = "Каталог автомобилей";
+}
+
+<div class="container mt-4">
+    <form method="get" action="/Catalog">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <h2 class="fw-bold m-0">Автомобили в наличии</h2>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-dark d-flex align-items-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.5 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z" />
+                    </svg>
+                    Фильтр
+                </button>
+                
+                <select name="sortBy" class="form-select" style="width: auto;" onchange="this.form.submit()">
+                    <option value="cheap" selected="@(Context.Request.Query["sortBy"] == "cheap")">Сначала дешевле</option>
+                    <option value="popular" selected="@(Context.Request.Query["sortBy"] == "popular")">По популярности</option>
+                    <option value="expensive" selected="@(Context.Request.Query["sortBy"] == "expensive")">Сначала дороже</option>
+                </select>
+                
+                <span class="text-muted ms-2">Найдено: @Model.Count</span>
+            </div>
+        </div>
+
+        <div id="filterPanel" class="collapse @(Context.Request.Query.ContainsKey("mark") || Context.Request.Query.ContainsKey("bodyType") ? "show" : "") mb-4">
+            <div class="card card-body bg-light border-0 shadow-sm">
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <label class="form-label small fw-bold">Марка</label>
+                        <input type="text" name="mark" list="markSuggestions" class="form-control form-control-sm" value="@Context.Request.Query["mark"]" autocomplete="off" />
+                        <datalist id="markSuggestions">
+                            @if (ViewBag.Marks != null)
+                            {
+                                foreach (var m in ViewBag.Marks)
+                                {
+                                    <option value="@m"></option>
+                                }
+                            }
+                        </datalist>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label class="form-label small fw-bold">Тип кузова</label>
+                        <select name="bodyType" class="form-select form-select-sm">
+                            <option value="">Все кузова</option>
+                            <option value="Седан" selected="@(Context.Request.Query["bodyType"] == "Седан")">Седан</option>
+                            <option value="Внедорожник" selected="@(Context.Request.Query["bodyType"] == "Внедорожник")">Внедорожник</option>
+                            <option value="Хэтчбек" selected="@(Context.Request.Query["bodyType"] == "Хэтчбек")">Хэтчбек</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-2 d-flex align-items-end gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm w-100 fw-bold">Применить</button>
+                        <a href="/Catalog" class="btn btn-secondary btn-sm w-100 fw-bold">Сбросить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var car in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    @if (!string.IsNullOrEmpty(car.MainPhotoBase64))
+                    {
+                        <img src="data:image/jpeg;base64,@car.MainPhotoBase64" class="card-img-top" alt="Auto" style="height: 250px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <img src="/img/no-photo.jpg" class="card-img-top" alt="No Photo" style="height: 250px; object-fit: cover; background-color: #f8f9fa;">
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@car.Mark @car.Model</h5>
+                        <h4 class="card-text text-success fw-bold mb-3">@car.Price.ToString("N0") BYN</h4>
+                        <ul class="list-unstyled text-muted small mb-0">
+                            <li><strong>Год:</strong> @car.Year</li>
+                            <li><strong>Кузов:</strong> @car.BodyType</li>
+                            <li><strong>VIN:</strong> <span class="text-dark">@car.VIN</span></li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pt-0 pb-3 d-flex gap-2">
+                        <a href="/Catalog/Details/@car.VIN" class="btn btn-primary w-50 fw-bold">Подробнее</a>
+                        <button type="button" class="btn btn-outline-success w-50 fw-bold" data-bs-toggle="modal" data-bs-target="#creditModal" data-price="@car.Price">В кредит</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,103 @@
+﻿@model Автосалон.Models.Car
+@{
+    ViewData["Title"] = Model.Mark + " " + Model.Model;
+}
+
+<div class="container mt-4">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success fw-bold">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div id="carGallery" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner shadow-sm rounded">
+                    @for (int i = 0; i < Model.AllPhotosBase64.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <img src="data:image/jpeg;base64,@Model.AllPhotosBase64[i]" class="d-block w-100" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+                        </div>
+                    }
+                    @if (Model.AllPhotosBase64.Count == 0)
+                    {
+                        <div class="carousel-item active">
+                            <img src="/img/no-photo.jpg" class="d-block w-100" style="height: 400px; object-fit: contain; background-color: #f8f9fa;">
+                        </div>
+                    }
+                </div>
+                @if (Model.AllPhotosBase64.Count > 1)
+                {
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carGallery" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущая</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carGallery" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующая</span>
+                    </button>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h2 class="fw-bold">@Model.Mark @Model.Model</h2>
+            <h3 class="text-success fw-bold mb-4">@Model.Price.ToString("N0") BYN</h3>
+            
+            <ul class="list-group list-group-flush mb-4 fs-5">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">VIN:</span> <strong>@Model.VIN</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Год выпуска:</span> <strong>@Model.Year</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Тип кузова:</span> <strong>@Model.BodyType</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Статус:</span>
+                    @if (Model.Status == "В наличии")
+                    {
+                        <span class="badge bg-success fs-6">@Model.Status</span>
+                    }
+                    else if (Model.Status == "В пути")
+                    {
+                        <span class="badge bg-primary fs-6">@Model.Status</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary fs-6">@Model.Status</span>
+                    }
+                </li>
+            </ul>
+
+            @if (Model.Status == "В наличии" || Model.Status == "В пути")
+            {
+                <div class="card border-0 shadow-sm p-4 mt-2" style="background-color: #f1f8ff;">
+                    <form asp-controller="Catalog" asp-action="SubmitRequest" method="post">
+                        <input type="hidden" name="vin" value="@Model.VIN" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Формат заявки:</label>
+                            <select name="requestType" class="form-select form-select-lg">
+                                <option value="Покупка">Оформить покупку</option>
+                                <option value="Тест-драйв">Записаться на тест-драйв</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Отправить заявку</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center fw-bold mt-2">
+                    К сожалению, этот автомобиль уже продан.
+                </div>
+            }
+            
+            <div class="mt-4">
+                <a href="/Catalog" class="btn btn-outline-secondary">&larr; Назад в каталог</a>
+            </div>
+        </div>
+    </div>
+</div>

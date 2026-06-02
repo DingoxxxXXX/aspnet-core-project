@@ -1,0 +1,57 @@
+﻿@model List<Автосалон.Models.UserViewModel>
+@{
+    ViewData["Title"] = "Управление пользователями";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold text-danger mb-4">Управление доступом</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Логин</th>
+                    <th>Текущая роль</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@u.Id</td>
+                        <td>@u.Login</td>
+                        <td>
+                            @if (u.Role == "Admin")
+                            {
+                                <span class="badge bg-danger">@u.Role</span>
+                            }
+                            else if (u.Role == "Manager")
+                            {
+
+                                <span class="badge bg-primary">@u.Role</span>
+                            }
+                            else
+                            {
+
+                                <span class="badge bg-secondary">@u.Role</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-controller="Admin" asp-action="ChangeRole" method="post" class="d-flex">
+                                <input type="hidden" name="id" value="@u.Id" />
+                                <select name="role" class="form-select form-select-sm me-2" style="width: 150px;">
+                                    <option value="Client" selected="@(u.Role == "Client")">Client</option>
+                                    <option value="Manager" selected="@(u.Role == "Manager")">Manager</option>
+                                    <option value="Admin" selected="@(u.Role == "Admin")">Admin</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Изменить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
